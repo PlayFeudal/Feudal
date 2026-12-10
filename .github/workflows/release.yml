@@ -75,7 +75,15 @@ jobs:
               raise SystemExit('Expected Feudal README')
           if p.name in ('TERMS.md', 'PRIVACY.md'):
               title = {'TERMS.md': '# Feudal — Terms of Service', 'PRIVACY.md': '# Feudal — Privacy Policy'}[p.name]
-              if content.splitlines()[0] != title or len(re.findall(r'^Policy version: [^\r\n]+\.$', content, re.M)) != 1:
+              from datetime import date
+              months = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+              dates = re.findall(r'^Effective (' + '|'.join(months) + r') ([1-9]|[12][0-9]|3[01]), ([0-9]{4})$', content, re.M)
+              if content.splitlines()[0] != title or len(dates) != 1:
+                  raise SystemExit(f'Invalid policy document: {p.name}')
+              month, day, year = dates[0]
+              try:
+                  date(int(year), months.index(month)+1, int(day))
+              except ValueError:
                   raise SystemExit(f'Invalid policy document: {p.name}')
           if p.name == 'update-manifest.json':
               m = json.loads(content)
