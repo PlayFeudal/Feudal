@@ -254,13 +254,13 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 | --- | --- | --- |
 | **Yokai** | Move 1-3 tiles per turn | None |
 | **Tengu** | Move through occupied tiles; ignore Castle Wall, Wind Path, and Water functions | None |
-| **Kappa** | Cannot be killed on Water, moves between Water tiles without movement cost, and occupies Water without a ship; can only leave Water through Water Shrines, becomes Weakened on land, and cannot kill or frisk pieces on land | Shogun has occupied Water for at least three consecutive turns of its faction and recipient occupies a Water Shrine |
+| **Kappa** | Cannot be killed on Water, moves between Water tiles without movement cost, and occupies Water without a ship; can only leave Water through Water Shrines and becomes Weakened on land | Shogun has occupied Water for at least three consecutive turns of its faction and recipient occupies a Water Shrine |
 
 **Only one spirit** can be active across the entire battlefield at a time. When its host is killed, the spirit disappears.
 
 To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits.
 
-Kappa cannot leave Water after entering or traversing it in the same turn. Its movement ends when it leaves Water onto a Water Shrine. A Kappa entering Water from a Water Shrine can continue moving between Water tiles without movement cost.
+Kappa cannot leave Water after entering or traversing it in the same turn. Its movement ends when it leaves Water onto a Water Shrine. It cannot kill or frisk pieces on land. A Kappa entering Water from a Water Shrine can continue moving between Water tiles without movement cost.
 
 ### **Danger**
 
@@ -331,7 +331,7 @@ Saved replays can be played, renamed, or deleted from the replay library using t
 
 Select **Chat** or press **T** to open chat in an online match. Select the speech bubble icon to mute the opponent's chat messages; select the red crossed-out speech bubble to unmute them. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
 
-Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon in a public profile to report that player for moderator review. Choose a reason, optionally add details, and confirm submission. When opened from a compatible relay chat session, the report includes available recent chat evidence; the relay temporarily buffers up to 50 messages from the preceding 15 minutes, including muted messages. Reports from other public profiles include no chat evidence. Reports contain both players’ moderation UIDs, timestamp, selected reason, optional details, and room code when applicable. Reports are accessible only to the administrator and expire after 30 days; the temporary chat buffer is cleared on room closure or replacement of an opponent and aged messages are periodically removed. No report automatically results in a ban. Direct IP and legacy chat do not provide authenticated profile links or chat evidence. The turn timer continues while the report dialog is open.
+Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon in a public profile to report that player for moderator review. Choose a reason, optionally add details, and confirm submission. When opened from a compatible relay chat session, the report includes available recent chat evidence. RReports contain both players’ moderation UIDs, timestamp, selected reason, optional details, and room code when applicable. Reports are accessible only to the administrator. No report automatically results in a ban.
 
 ### **Notes**
 
@@ -360,19 +360,19 @@ Select **Statistics** on the main menu to view your online performance and indiv
 | **Opponents** | Performance against individual opponents |
 | **History** | Individual match records |
 
-Statistics are recorded automatically for completed online and Normal Solo matches. Solo results appear in **History** and the individual engine entries in **Opponents**. They do not contribute to Overview, Gameplay, Roles, or Boards. Practice Solo matches, Local matches, and playtests are excluded, and saved replays do not contribute to statistics. Matches against the former Bakeneko and Expert Kitsune opponents keep their original identities and appear as legacy opponents rather than being assigned to the renamed difficulties.
+Statistics are recorded automatically for completed online and Normal Solo matches. Solo results appear in **History** and the individual engine entries in **Opponents**. They do not contribute to Overview, Gameplay, Roles, or Boards. Practice Solo matches, Local matches, and playtests are excluded, and saved replays do not contribute to statistics.
 
 Statistics are stored locally and preserved across updates. Opponents are identified by persistent player identities rather than display names whenever possible.
 
 ## **Achievements**
 
-Select the trophy beside Statistics on the main menu to view the 85 achievements, organized into General, Strategy, Roles, Spirits, Boards, and Solo. Locked hidden achievements show their names but conceal their conditions and progress until unlocked.
+Select the trophy beside Statistics on the main menu to view the **85 achievements**, organized into General, Strategy, Roles, Spirits, Boards, and Solo. Locked hidden achievements show their names but conceal their conditions and progress until unlocked.
 
-Non-Solo achievements are earned only in completed online matches. Solo achievements require completed Normal Solo matches. **Matches ending by Concede or Clock qualify for achievements only if at least 40 turns have been completed**, except Time's Up, which has no minimum turn requirement.
+Non-Solo achievements are earned only in completed online matches. Solo achievements require completed Normal Solo matches. Matches ending by **Concede or Clock qualify for achievements only if at least 40 turns have been completed**, except Time's Up, which has no minimum turn requirement.
 
-Updating KasaEngine resets only the Kasa-obake Awakened achievements and The Gauntlet. All other achievement progress and match statistics are preserved. Awakened streaks count consecutive Normal Solo results against Awakened, independently of other difficulties. Practice, Local, playtests, engine-training matches, and saved replays do not qualify. Board-specific streaks are independent of matches on other boards. Spirit victories require your spirit to remain active at match completion.
+Updating KasaEngine resets only the Kasa-obake Awakened achievements and The Gauntlet. All other achievement progress and match statistics are preserved.
 
-Achievements and cumulative progress are stored independently of statistics. An accepted Undo reverses progress from a reverted result. Notifications appear after matches. The Show achievement notification option under Gameplay in Settings controls both the notification and its chime. The chime also respects the global sound effects volume and mute setting.
+Achievements and cumulative progress are stored independently of statistics. Practice, Local, and playtests do not contribute to achievements. An accepted Undo reverses progress from a reverted result. Notifications for achievements appear after matches.
 
 ## **Controls**
 
@@ -410,7 +410,7 @@ A valid board must have:
 - Exactly four Bases and two Castles or Castle Walls on each faction's side.
 - At most two Wind Shrines of each polarity per board.
 - No Wind Paths between orthogonally adjacent tiles.
-- Every existing tile mutually reachable through paths, trenches, or Wind Paths, ignoring wind direction for validation. Water can only be entered from Water Shrines or other Water tiles. *Portal jumps alone do not satisfy this requirement.*
+- Every existing tile mutually reachable through paths, trenches, or Wind Paths, ignoring wind direction for validation. Water can only be entered from Water Shrines or other Water tiles.
 
 The tools are divided into **Tiles**, **Connections**, and **Selection**. Select is the default tool. Click the selected tool again to return to Select, except the Shrine tool cycles through positive Wind Shrine, negative Wind Shrine, and Water Shrine. Switching between Select and Move preserves the current selection.
 
