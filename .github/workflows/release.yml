@@ -1,0 +1,195 @@
+name: Publish Feudal packages
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.4.0)
+        required: false
+        type: string
+      operation:
+        description: Release or independent public document update
+        required: true
+        type: choice
+        options:
+          - prepare
+          - publish
+          - readme
+          - notes
+          - manifest
+        default: prepare
+      document:
+        description: Base64 document for independent updates (use stage_release.sh)
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: feudal-publication
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.ref_name == github.event.repository.default_branch
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      OPERATION: ${{ inputs.operation }}
+      TARGET: ${{ github.sha }}
+      BRANCH: ${{ github.event.repository.default_branch }}
+      DOCUMENT: ${{ inputs.document }}
+    steps:
+      - name: Create or publish bot-authored release
+        shell: bash
+        run: |
+          set -euo pipefail
+          valid_tag() {
+            if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]{0,7})\.(0|[1-9][0-9]{0,7})\.(0|[1-9][0-9]{0,7})(-build[1-9][0-9]{0,7})?(-[A-Za-z0-9]+(-[A-Za-z0-9]+)*)?$ ]] || (( ${#TAG} > 120 )); then
+            echo 'Invalid release tag' >&2; exit 1
+          fi
+          }
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          validate_document() {
+            python3 - "$1" <<'PY'
+          import json, pathlib, re, sys
+          p = pathlib.Path(sys.argv[1])
+          if not 0 < p.stat().st_size <= 125000:
+              raise SystemExit('Invalid document size')
+          content = p.read_text(encoding='utf-8')
+          if not content.strip() or '\x00' in content:
+              raise SystemExit('Empty or invalid document')
+          if p.name == 'README.md' and not content.startswith('# Feudal'):
+              raise SystemExit('Expected Feudal README')
+          if p.name == 'update-manifest.json':
+              m = json.loads(content)
+              if type(m.get('schema')) is not int or m['schema'] != 1:
+                  raise SystemExit('Unsupported manifest schema')
+              platforms = m['platforms']
+              if set(platforms) != {'macos-arm64', 'macos-x64', 'windows-x64'}:
+                  raise SystemExit('Invalid manifest platforms')
+              stable = r'v(0|[1-9][0-9]{0,7})\.(0|[1-9][0-9]{0,7})\.(0|[1-9][0-9]{0,7})(?:-build([1-9][0-9]{0,7}))?'
+              def route(r, target):
+                  tag = r['tag']
+                  if r['mode'] not in ('automatic', 'manual'):
+                      raise SystemExit('Invalid route mode')
+                  if target and tag == 'latest': return None
+                  match = re.fullmatch(stable + (r'(?:-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)?' if target else ''), tag)
+                  if not match: raise SystemExit('Invalid route tag')
+                  return tuple(int(x or 0) for x in match.groups())
+              for platform in platforms.values():
+                  target = route(platform['target'], True)
+                  bridges = platform['bridges']
+                  if not isinstance(bridges, list) or len(bridges) > 64:
+                      raise SystemExit('Invalid bridges')
+                  previous = None
+                  for bridge in bridges:
+                      current = route(bridge, False)
+                      if (previous is not None and current <= previous) or (target is not None and current > target):
+                          raise SystemExit('Invalid bridge order')
+                      previous = current
+          PY
+          }
+          # Write only the allowlisted public documents. GitHub's Contents API
+          # records the token identity; never upload the local source tree.
+          publish_document() {
+            local file="$1" existing sha
+            case "$file" in README.md|update-manifest.json) ;; *) return 1 ;; esac
+            existing=$(gh api "repos/$GH_REPO/contents/$file?ref=$BRANCH" 2>/dev/null) || existing='{}'
+            sha=$(jq -r '.sha // empty' <<< "$existing")
+            jq -n --arg branch "$BRANCH" --arg message "Update $file" --arg content "$(base64 -w0 "$file")" --arg sha "$sha" \
+              '{branch:$branch,message:$message,content:$content} + (if $sha == "" then {} else {sha:$sha} end)' | \
+              gh api --method PUT "repos/$GH_REPO/contents/$file" --input - >/dev/null
+          }
+          case "$OPERATION" in
+            readme|manifest|notes)
+              case "$OPERATION" in
+                readme) file=README.md ;;
+                manifest) file=update-manifest.json ;;
+                notes) file=release-notes.md; valid_tag ;;
+              esac
+              [[ -n "$DOCUMENT" ]]
+              printf '%s' "$DOCUMENT" | base64 --decode > "$file"
+              validate_document "$file"
+              if [[ "$OPERATION" == notes ]]; then
+                [[ "$(gh release view "$TAG" --json isDraft --jq '.isDraft')" == false ]]
+                gh release edit "$TAG" --notes-file "$file"
+              else
+                publish_document "$file"
+              fi
+              exit 0 ;;
+            prepare|publish) valid_tag; [[ -z "$DOCUMENT" ]] ;;
+            *) exit 1 ;;
+          esac
+          assets=(Feudal-macos-arm64.zip Feudal-macos-x64.zip Feudal-windows-x64.zip)
+          flags=()
+          if [[ "$TAG" =~ -(alpha|preview|beta|rc)[1-9][0-9]*$ ]]; then flags+=(--prerelease); fi
+          if [[ "$OPERATION" == prepare ]]; then
+            # Do not replace existing releases or reuse an old release tag.
+            if gh release view "$TAG" --json id >/dev/null 2>&1; then
+              echo 'Release already exists; use publish for its draft.' >&2; exit 1
+            fi
+            refs=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG")
+            if jq -e --arg ref "refs/tags/$TAG" 'any(.[]; .ref == $ref)' <<< "$refs" >/dev/null; then
+              echo 'Tag already exists; choose a new release tag.' >&2; exit 1
+            fi
+            gh release create "$TAG" --target "$TARGET" --draft --title "$TAG" --notes 'Awaiting verified local packages.' "${flags[@]}"
+            exit 0
+          fi
+          [[ "$OPERATION" == publish ]]
+          release=$(gh release view "$TAG" --json author,isDraft,databaseId)
+          jq -e '.isDraft and .author.login == "github-actions[bot]"' <<< "$release" >/dev/null
+          release_id=$(jq -r '.databaseId' <<< "$release")
+          # Download only the expected staging files. Never check out game source.
+          info=$(gh api "repos/$GH_REPO/releases/$release_id/assets?per_page=100")
+          for file in "${assets[@]}" release-notes.md README.md update-manifest.json; do
+            id=$(jq -er --arg name "incoming-$file" '[.[] | select(.name == $name and .state == "uploaded" and .size > 0)] | if length == 1 then .[0].id else error("Missing or duplicate staging asset: " + $name) end' <<< "$info")
+            gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$id" > "$file"
+          done
+          python3 - "$TAG" <<'PY'
+          import pathlib, sys, zipfile
+          tag = sys.argv[1]
+          for platform in ('macos-arm64', 'macos-x64', 'windows-x64'):
+              path = pathlib.Path(f'Feudal-{platform}.zip')
+              if not 0 < path.stat().st_size <= 1024**3:
+                  raise SystemExit(f'Invalid package size: {path}')
+              with zipfile.ZipFile(path) as archive:
+                  entries = archive.infolist()
+                  if len(entries) > 60000 or sum(x.file_size for x in entries) > 4*1024**3 or archive.testzip() is not None:
+                      raise SystemExit(f'Invalid or corrupt package: {path}')
+                  names = archive.namelist()
+                  expected = 'Feudal/' if platform == 'windows-x64' else 'Feudal.app/'
+                  if not names or not all(n.startswith(expected) for n in names):
+                      raise SystemExit(f'Wrong package layout: {path}')
+                  markers = [n for n in names if n.endswith('/feudal-install.txt')]
+                  if len(markers) != 1 or archive.read(markers[0]).decode().splitlines() != ['Feudal portable installation 1', tag]:
+                      raise SystemExit(f'Wrong release marker: {path}')
+                  if sum(n.endswith('/Feudal.jar') for n in names) != 1:
+                      raise SystemExit(f'Missing compiled application: {path}')
+                  if any(n.lower().endswith(('.pde', '.java', '.replay')) for n in names):
+                      raise SystemExit(f'Source or replay file in package: {path}')
+          notes = pathlib.Path('release-notes.md')
+          if not 0 < notes.stat().st_size <= 125000:
+              raise SystemExit('Invalid release notes size')
+          notes.read_text(encoding='utf-8')
+          PY
+          validate_document README.md
+          validate_document update-manifest.json
+          validate_document release-notes.md
+          # Re-upload under final filenames using the bot token. Staging assets
+          # uploaded from the Mac are removed before the release becomes public.
+          for file in "${assets[@]}"; do
+            gh release upload "$TAG" "$file" --clobber
+          done
+          gh release edit "$TAG" --notes-file release-notes.md
+          for file in "${assets[@]}" release-notes.md README.md update-manifest.json; do
+            gh release delete-asset "$TAG" "incoming-$file" --yes
+          done
+          info=$(gh api "repos/$GH_REPO/releases/$release_id/assets?per_page=100")
+          jq -e 'length == 3 and all(.[]; .state == "uploaded" and .size > 0 and .uploader.login == "github-actions[bot]") and ([.[].name] | sort) == ["Feudal-macos-arm64.zip", "Feudal-macos-x64.zip", "Feudal-windows-x64.zip"]' <<< "$info" >/dev/null
+          gh release edit "$TAG" --draft=false
+          # Publish routing only after the target release is available.
+          publish_document README.md
+          publish_document update-manifest.json
