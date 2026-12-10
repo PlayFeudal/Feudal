@@ -44,18 +44,18 @@ Download the appropriate ZIP from the [releases page](https://github.com/PlayFeu
 
 Extract the entire ZIP into a writable folder and launch Feudal. On macOS, `Feudal.app` is self-contained and can be moved out of the Feudal folder, including into Applications. On Windows, keep the application, installation marker, and accompanying data and libraries together. A compatible Java runtime is included in the packaged downloads.
 
-Feudal checks for updates automatically. Enable **Include prerelease updates** in Settings to receive alpha, preview, beta, and release candidate builds as well as stable releases. Disabling it does not downgrade an installed prerelease. You can also select **Check for Updates** in Settings or click the version number on the main menu to check for updates and view release notes. Updates may include required intermediate versions or special editions. Automatic updates require a writable installation; on macOS, move the application to its intended location in Finder if macOS launches it from a temporary location.
+Feudal checks for updates automatically. Enable **Include prerelease updates** in Settings to receive experimental releases; disabling it does not downgrade an installed prerelease. Select **Check for Updates** or click the main menu version number to check manually and view release notes. Updates may include required intermediate versions or special editions. Automatic updates require a writable installation. On macOS, move Feudal to its intended location in Finder if it launches from a temporary location.
 
 ### **User data**
 
-Settings, custom boards, saved replays, statistics, achievement progress, player identities, and reconnection credentials are stored separately from the installation.
+Settings, custom boards, saved replays, statistics, achievements, and account data are stored separately from the installation and preserved across updates and reinstalls.
 
 | Platform | User data folder |
 | --- | --- |
 | **macOS** | `~/Library/Application Support/Feudal/` |
 | **Windows** | `%APPDATA%\Feudal\` |
 
-Custom boards and saved replays are stored in the `Boards` and `Replays` folders, respectively. Existing user data is migrated automatically when updating from older releases. User data is preserved when updating or reinstalling Feudal.
+Custom boards and saved replays are stored in the `Boards` and `Replays` folders, respectively. Existing user data is migrated automatically when updating from older releases.
 
 ### **Playing a match**
 
@@ -72,13 +72,13 @@ In the **Join** tab, enter a room code, IP address, or hostname, then select **J
 
 Public and Private lobbies use a Cloudflare-hosted relay and do not require port forwarding or a private virtual network. Direct IP uses port `21826` and requires both players to be able to reach each other over a trusted network, such as a shared local network or a private virtual network. Online players must use the same version, build, and network protocol. Special editions of the same version and build can play together if they use the same network protocol. The host must keep Feudal running throughout the match.
 
-Public and Private lobbies use a persistent, server-issued moderation UID associated with a private installation credential. The relay retains the UID, most recent display name and connection metadata, and a keyed digest of the most recent network address for moderation. The network association expires after 30 days without a new connection. UID and exact IP bans restrict relay-based hosting and joining, including reconnection; they do not restrict Direct IP, Local, or Solo play. Moderation records and audit entries are accessible only through the administrator API.
+Public and Private lobbies use persistent moderation UIDs and retain display names, connection metadata, and a keyed digest of the most recent network address for moderation. Network associations expire after 30 days without a new connection. UID and IP bans restrict relay-based hosting, joining, and reconnection, but do not restrict Direct IP, Local, or Solo play. Moderation records are accessible only to the administrator.
 
 Open **Profile** from the identity panel in the Host or Join tab. A registered account is required to play. Log in or create an account when starting Feudal without a saved session. Registered names are unique (case-insensitive), 3–20 characters, and allow English letters, numbers, hyphens and spaces. Typing an underscore enters a space.
 
-Initial login and registration require an internet connection, but Local and Solo play remain available offline after login. Contact the administrator for password reset if account ownership can be established. Profile supports account switching, crest and color selection, player search and account management. Only progression belonging to the same authenticated UID synchronizes across devices. Completed Online and Normal Solo match summaries are sent to Feudal for synchronization.
+Initial login and registration require an internet connection, but Local and Solo play remain available offline after login. Contact the administrator for password resets if account ownership can be established. Profile supports account switching, crest and color selection, player search and account management. Completed Online and Normal Solo match progression synchronizes across devices using the same account.
 
-Sign Out requires a connection and successful synchronization before removing local progression and credentials, and if synchronization or integrity checks fail, local data is retained. Replays, shared boards and settings are preserved. Sign-out returns to the selector when other saved accounts exist, otherwise Log In / Create Account. Signed-out accounts are not listed; logging in restores synchronized progression. Local-only preferences and optional engine data may be removed. Delete Account requires the current password and confirmation and removes server account progression, releases the name, and invalidates account credentials. Moderation records and other players’ match history may be retained. Local replays are archived separately and custom boards are preserved.
+Sign Out requires an internet connection and successful synchronization; local data is retained if synchronization or integrity checks fail. Replays, custom boards and settings are preserved, and logging back in restores synchronized progression. Local-only preferences and optional engine data may be removed. Delete Account requires password confirmation and permanently removes server account progression, releases the name, and invalidates credentials. Moderation records and other players’ match history may be retained. Local replays are archived and custom boards are preserved.
 
 In Local mode, the current player's view remains visible after their turn. Select **Pass View** or press **Space** or **Enter** to hide the board. The next player selects **Continue** or presses either key again to see their own perspective. Passing the view does not pass the turn.
 
@@ -95,11 +95,11 @@ In the **Solo** tab, select an engine difficulty, lobby type, board, and turn ti
 | **Amanojaku** | Master |
 | **Kasa-obake Awakened** | ??? |
 
-All six difficulties are powered by **KasaEngine 1.0**, a shared strategic evaluation and staged search architecture with within-match role inference and strategic planning. Difficulty remains fixed during play; persistent opponent modeling and experience-based corrections are disabled in released Solo gameplay. Master and Awakened additionally evaluate risk-weighted Castle routes, the information gained about correlated hidden roles, and immediate winning replies in sampled positions. Critical positions receive additional tactical verification within the existing computation ceilings.
+All six difficulties are powered by **KasaEngine 1.0**, a shared strategic engine with role inference, tactical evaluation, and strategic planning. Difficulty remains fixed during play, and the engine does not learn persistently from opponents in released Solo gameplay.
 
 Each installation starts with Kasa-obake unlocked. To unlock the next difficulty, win a Normal Solo match against the current difficulty on each of the three official boards. Unlocked difficulties persist across compatible updates.
 
-Players may opt in to sharing completed Normal Solo match summaries, full replays (including hidden roles), and engine decision diagnostics for manual improvements to future versions. Practice and incomplete matches are excluded. Player display names, UIDs, chat and notes are not included in new diagnostic files. The relay uses a connection credential and network-derived rate limit for abuse prevention. Solo remains fully playable offline.
+Players may opt in to sharing completed Normal Solo match summaries, full replays (including hidden roles), and engine decision diagnostics to improve future versions. Practice and incomplete matches are excluded. Player display names, UIDs, chat and notes are not included in new diagnostic files. The relay uses a connection credential and network-derived rate limit for abuse prevention. Solo remains fully playable offline.
 
 | Engine | Computation limit |
 | --- | ---: |
@@ -110,7 +110,7 @@ Players may opt in to sharing completed Normal Solo match summaries, full replay
 | Amanojaku | Adaptive, up to 4 s |
 | Kasa-obake Awakened | Adaptive, up to 10 s |
 
-Factions are assigned randomly when starting a new Solo match and swapped on rematch. The human player's perspective remains visible throughout the match. **Thinking…** appears during the engine's turn. Ordinary engine actions have a randomized minimum thinking time of 750–1,000 ms, overlapping computation; mandatory revelations have no added delay. Chat, ping indicators, and Pass View are not used in Solo.
+Factions are assigned randomly when starting a Solo match and swapped on rematch. The human player's perspective remains visible throughout the match. **Thinking…** appears during the engine's turn. Chat, ping indicators, and Pass View are not used in Solo.
 
 ## **Game setup**
 
@@ -331,7 +331,7 @@ Saved replays can be played, renamed, or deleted from the replay library using t
 
 Select **Chat** or press **T** to open chat in an online match. Select the speech bubble icon to mute the opponent's chat messages; select the red crossed-out speech bubble to unmute them. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
 
-Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon in a public profile to report that player for moderator review. Choose a reason, optionally add details, and confirm submission. When opened from a compatible relay chat session, the report includes available recent chat evidence. RReports contain both players’ moderation UIDs, timestamp, selected reason, optional details, and room code when applicable. Reports are accessible only to the administrator. No report automatically results in a ban.
+Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon to report the player, choose a reason, optionally add details, and confirm submission. Reports include moderation UIDs, a timestamp, the selected reason, optional details, room code when applicable, and available recent chat evidence from compatible relay chat sessions. Reports are accessible only to the administrator and do not automatically result in bans.
 
 ### **Notes**
 
