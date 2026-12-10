@@ -4,7 +4,7 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 
 **Rules version:** v1.4.0
 
-[Download Feudal](https://github.com/PlayFeudal/Feudal/releases/latest)
+[Download Feudal](https://github.com/PlayFeudal/Feudal/releases/latest) · [Terms of Service](https://github.com/PlayFeudal/Feudal/blob/main/TERMS.md) · [Privacy Policy](https://github.com/PlayFeudal/Feudal/blob/main/PRIVACY.md)
 
 ## **Contents**
 
@@ -25,6 +25,8 @@ Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strate
 - [Credits](#credits)
 
 ## **Getting started**
+
+Account creation requires agreement to the Terms of Service and acknowledgement of the Privacy Policy. Ordinary game updates do not require renewed acceptance.
 
 ### **System Requirements**
 
@@ -48,7 +50,7 @@ Feudal checks for updates automatically. Enable **Include prerelease updates** i
 
 ### **User data**
 
-Settings, custom boards, saved replays, statistics, achievements, and account data are stored separately from the installation and preserved across updates and reinstalls.
+Settings, custom boards, saved replays, statistics, achievements, and account data are stored separately from the installation and preserved across updates and reinstalls. Only one instance of Feudal may run at a time per operating system user.
 
 | Platform | User data folder |
 | --- | --- |
@@ -70,15 +72,15 @@ In the **Host** tab, select a lobby type, board, and turn time limit, then start
 
 In the **Join** tab, enter a room code, IP address, or hostname, then select **Join**. You can also select an available lobby from **Public Rooms** or select **Join Random Game** to join a random available public lobby. Room codes are not case-sensitive.
 
-Public and Private lobbies use a Cloudflare-hosted relay and do not require port forwarding or a private virtual network. Direct IP uses port `21826` and requires both players to be able to reach each other over a trusted network, such as a shared local network or a private virtual network. Online players must use the same version, build, and network protocol. Special editions of the same version and build can play together if they use the same network protocol. The host must keep Feudal running throughout the match.
+Public and Private lobbies do not require port forwarding. Direct IP uses port `21826` and requires a reachable connection over a trusted network. Online players must use compatible versions, builds and network protocols. Compatible special editions can play together. The host must keep Feudal running throughout the match.
 
-Public and Private lobbies use persistent moderation UIDs and retain display names, connection metadata, and a keyed digest of the most recent network address for moderation. Network associations expire after 30 days without a new connection. UID and IP bans restrict relay-based hosting, joining, and reconnection, but do not restrict Direct IP, Local, or Solo play. Moderation records are accessible only to the administrator.
+Bans restrict Public and Private hosting, joining and reconnection, but do not restrict Direct IP, Local or Solo play. See the Privacy Policy for moderation and data retention details.
 
 Open **Profile** from the identity panel in the Host or Join tab. A registered account is required to play. Log in or create an account when starting Feudal without a saved session. Registered names are unique (case-insensitive), 3–20 characters, and allow English letters, numbers, hyphens and spaces. Typing an underscore enters a space.
 
-Initial login and registration require an internet connection, but Local and Solo play remain available offline after login. Contact the administrator for password resets if account ownership can be established. Profile supports account switching, crest and color selection, player search and account management. Completed Online and Normal Solo match progression synchronizes across devices using the same account.
+Initial login and registration require an internet connection, but Local and Solo play remain available offline after login. Contact the administrator for password resets if account ownership can be established. Profile supports account switching, crest and color selection, player search and account management. Up to six accounts may be saved per device user. Signing out frees an account slot. Display names may be changed once every 24 hours. Account registration and failed login attempts are rate-limited. Completed Online and Normal Solo match progression synchronizes across devices using the same account.
 
-Sign Out requires an internet connection and successful synchronization; local data is retained if synchronization or integrity checks fail. Replays, custom boards and settings are preserved, and logging back in restores synchronized progression. Local-only preferences and optional engine data may be removed. Delete Account requires password confirmation and permanently removes server account progression, releases the name, and invalidates credentials. Moderation records and other players’ match history may be retained. Local replays are archived and custom boards are preserved.
+Signing out requires an internet connection and successful synchronization. Replays, custom boards and settings are preserved; logging back in restores synchronized progression. Deleting an account requires password confirmation and permanently removes account progression. See the Privacy Policy for details.
 
 In Local mode, the current player's view remains visible after their turn. Select **Pass View** or press **Space** or **Enter** to hide the board. The next player selects **Continue** or presses either key again to see their own perspective. Passing the view does not pass the turn.
 
@@ -99,7 +101,7 @@ All six difficulties are powered by **KasaEngine 1.0**, a shared strategic engin
 
 Each installation starts with Kasa-obake unlocked. To unlock the next difficulty, win a Normal Solo match against the current difficulty on each of the three official boards. Unlocked difficulties persist across compatible updates.
 
-Players may opt in to sharing completed Normal Solo match summaries, full replays (including hidden roles), and engine decision diagnostics to improve future versions. Practice and incomplete matches are excluded. Player display names, UIDs, chat and notes are not included in new diagnostic files. The relay uses a connection credential and network-derived rate limit for abuse prevention. Solo remains fully playable offline.
+Players may opt in to sharing completed Normal Solo match summaries, full replays (including hidden roles), and engine decision diagnostics to improve future versions. Practice and incomplete matches are excluded. Solo remains fully playable offline. See the Privacy Policy for details.
 
 | Engine | Computation limit |
 | --- | ---: |
@@ -315,7 +317,7 @@ The timer continues while viewing menus or replays. In Local mode, the next play
 
 ### **Disconnects**
 
-**Online matches pause if a player disconnects.** The disconnected player can automatically reconnect while the original host remains running and the reconnection reservation is valid. Rejoining manually using the same room code or host address can also restore a reserved seat when the original local credentials are retained. Rejoining a relay room replaces a stale connection to the same reserved seat, and the client retries a stalled version handshake automatically. Leaving a completed match requires confirmation.
+**Online matches pause if a player disconnects.** Automatic reconnection is available while the original host remains running and the reserved seat is valid. Manually rejoining using the same room code or host address may also restore the match. Leaving a completed match requires confirmation.
 
 If a player leaves after a match ends, the remaining player returns to the waiting screen after 5 seconds. In Public and Private lobbies, the room code, board, and turn time limit are retained, and the remaining player becomes the host. Public lobbies are listed again in Public Rooms. Private lobbies still require host approval. In Direct IP lobbies, the lobby reopens only if the original host remains. A new match begins with randomly assigned factions once another player joins.
 
@@ -323,7 +325,7 @@ If a player leaves after a match ends, the remaining player returns to the waiti
 
 **Replay** lets players review previous states from their own perspective without changing the game. It does not reveal previously hidden enemy information unless both players agree to reveal all pieces after the match ends.
 
-Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Personal replays are shown in black, and Public replays are shown in red. Saved replays include the display names of both players, or their faction names in Local mode. Solo replays use the saved display name (or Guest if blank) and the selected engine name. The default filename follows the format `Shinto vs Buddhist Board Name Personal/Public Date Time`, with the corresponding display names and replay type substituted.
+Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Personal replays are shown in black, and Public replays are shown in red. Saved replays include the display names of both players, or their faction names in Local mode. Solo replays use the saved display name (or Guest if blank) and the selected engine name. Default filenames include the players’ names, board, replay type, date and time.
 
 Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library. Use the timeline or playback controls to browse a replay manually or automatically. Click the playback speed multiplier to cycle through 0.5×, 1×, 2×, and 4×. The selected speed is remembered and applies to both replay viewers.
 
@@ -331,7 +333,7 @@ Saved replays can be played, renamed, or deleted from the replay library using t
 
 Select **Chat** or press **T** to open chat in an online match. Select the speech bubble icon to mute the opponent's chat messages; select the red crossed-out speech bubble to unmute them. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
 
-Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon to report the player, choose a reason, optionally add details, and confirm submission. Reports include moderation UIDs, a timestamp, the selected reason, optional details, room code when applicable, and available recent chat evidence from compatible relay chat sessions. Reports are accessible only to the administrator and do not automatically result in bans.
+Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon to report the player, choose a reason, optionally add details, and confirm submission. Recent chat evidence may be included. Reports do not automatically result in bans.
 
 ### **Notes**
 
