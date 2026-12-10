@@ -16,6 +16,8 @@ on:
           - readme
           - notes
           - manifest
+          - terms
+          - privacy
         default: prepare
       document:
         description: Base64 document for independent updates (use stage_release.sh)
@@ -71,6 +73,10 @@ jobs:
               raise SystemExit('Empty or invalid document')
           if p.name == 'README.md' and not content.startswith('# Feudal'):
               raise SystemExit('Expected Feudal README')
+          if p.name in ('TERMS.md', 'PRIVACY.md'):
+              title = {'TERMS.md': '# Feudal — Terms of Service', 'PRIVACY.md': '# Feudal — Privacy Policy'}[p.name]
+              if content.splitlines()[0] != title or len(re.findall(r'^Policy version: [^\r\n]+\.$', content, re.M)) != 1:
+                  raise SystemExit(f'Invalid policy document: {p.name}')
           if p.name == 'update-manifest.json':
               m = json.loads(content)
               if type(m.get('schema')) is not int or m['schema'] != 1:
@@ -104,7 +110,7 @@ jobs:
           # records the token identity; never upload the local source tree.
           publish_document() {
             local file="$1" existing sha
-            case "$file" in README.md|update-manifest.json) ;; *) return 1 ;; esac
+            case "$file" in README.md|update-manifest.json|TERMS.md|PRIVACY.md) ;; *) return 1 ;; esac
             existing=$(gh api "repos/$GH_REPO/contents/$file?ref=$BRANCH" 2>/dev/null) || existing='{}'
             sha=$(jq -r '.sha // empty' <<< "$existing")
             jq -n --arg branch "$BRANCH" --arg message "Update $file" --arg content "$(base64 -w0 "$file")" --arg sha "$sha" \
@@ -112,10 +118,12 @@ jobs:
               gh api --method PUT "repos/$GH_REPO/contents/$file" --input - >/dev/null
           }
           case "$OPERATION" in
-            readme|manifest|notes)
+            readme|manifest|notes|terms|privacy)
               case "$OPERATION" in
                 readme) file=README.md ;;
                 manifest) file=update-manifest.json ;;
+              terms) file=TERMS.md ;;
+              privacy) file=PRIVACY.md ;;
                 notes) file=release-notes.md; valid_tag ;;
               esac
               [[ -n "$DOCUMENT" ]]
@@ -152,7 +160,7 @@ jobs:
           release_id=$(jq -r '.databaseId' <<< "$release")
           # Download only the expected staging files. Never check out game source.
           info=$(gh api "repos/$GH_REPO/releases/$release_id/assets?per_page=100")
-          for file in "${assets[@]}" release-notes.md README.md update-manifest.json; do
+          for file in "${assets[@]}" release-notes.md README.md update-manifest.json TERMS.md PRIVACY.md; do
             id=$(jq -er --arg name "incoming-$file" '[.[] | select(.name == $name and .state == "uploaded" and .size > 0)] | if length == 1 then .[0].id else error("Missing or duplicate staging asset: " + $name) end' <<< "$info")
             gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$id" > "$file"
           done
@@ -178,6 +186,11 @@ jobs:
                       raise SystemExit(f'Missing compiled application: {path}')
                   if any(n.lower().endswith(('.pde', '.java', '.replay')) for n in names):
                       raise SystemExit(f'Source or replay file in package: {path}')
+                  for policy in ('TERMS.md', 'PRIVACY.md'):
+                      suffix = '/data/Assets/Policies/' + policy
+                      matches = [n for n in names if n.endswith(suffix)]
+                      if len(matches) != 1 or archive.read(matches[0]) != pathlib.Path(policy).read_bytes():
+                          raise SystemExit(f'Bundled policy missing or differs from staged document: {path}: {policy}')
           notes = pathlib.Path('release-notes.md')
           if not 0 < notes.stat().st_size <= 125000:
               raise SystemExit('Invalid release notes size')
@@ -186,13 +199,18 @@ jobs:
           validate_document README.md
           validate_document update-manifest.json
           validate_document release-notes.md
+          validate_document TERMS.md
+          validate_document PRIVACY.md
           # Re-upload under final filenames using the bot token. Staging assets
           # uploaded from the Mac are removed before the release becomes public.
           for file in "${assets[@]}"; do
             gh release upload "$TAG" "$file" --clobber
           done
           gh release edit "$TAG" --notes-file release-notes.md
-          for file in "${assets[@]}" release-notes.md README.md update-manifest.json; do
+          # Publish matching policies before exposing the new downloads.
+          publish_document TERMS.md
+          publish_document PRIVACY.md
+          for file in "${assets[@]}" release-notes.md README.md update-manifest.json TERMS.md PRIVACY.md; do
             gh release delete-asset "$TAG" "incoming-$file" --yes
           done
           info=$(gh api "repos/$GH_REPO/releases/$release_id/assets?per_page=100")
