@@ -331,7 +331,7 @@ Saved replays can be played, renamed, or deleted from the replay library using t
 
 ### **Chat**
 
-Select **Chat** or press **T** to open chat in an online match. Select the speech bubble icon to mute the opponent's chat messages; select the red crossed-out speech bubble to unmute them. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
+Select **Chat** or press **T** to open chat in an online match. There is a button to mute/unmute the opponent's chat messages. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
 
 Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon to report the player, choose a reason, optionally add details, and confirm submission. Recent chat evidence may be included. Reports do not automatically result in bans.
 
@@ -370,7 +370,11 @@ Statistics are stored locally and preserved across updates. Opponents are identi
 
 Select the trophy beside Statistics on the main menu to view the **85 achievements**, organized into General, Strategy, Roles, Spirits, Boards, and Solo. Locked hidden achievements show their names but conceal their conditions and progress until unlocked.
 
-Non-Solo achievements are earned only in completed online matches. Solo achievements require completed Normal Solo matches. Matches ending by **Concede or Clock qualify for achievements only if at least 40 turns have been completed**, except Time's Up, which has no minimum turn requirement.
+Non-Solo achievements are earned only in completed online matches. Solo achievements require completed Normal Solo matches. 
+
+Achievements can only be earned on an **official board**, except Cartographer, which requires winning on a custom board. Custom board matches continue to contribute to eligible statistics.
+
+Matches ending by **Concede or Clock qualify for achievements only if at least 40 turns have been completed**, except Time's Up, which has no minimum turn requirement.
 
 Updating KasaEngine resets only the Kasa-obake Awakened achievements and The Gauntlet. All other achievement progress and match statistics are preserved.
 
