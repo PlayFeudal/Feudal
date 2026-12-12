@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.4.2
+**Rules version:** v1.4.3
 
 [Download Feudal](https://github.com/PlayFeudal/Feudal/releases/latest) · [Terms of Service](https://github.com/PlayFeudal/Feudal/blob/main/TERMS.md) · [Privacy Policy](https://github.com/PlayFeudal/Feudal/blob/main/PRIVACY.md)
 
@@ -97,7 +97,7 @@ In the **Solo** tab, select an engine difficulty, lobby type, board, and turn ti
 | **Amanojaku** | Master |
 | **Kasa-obake Awakened** | ??? |
 
-All six difficulties are powered by **KasaEngine 1.0**, a shared strategic engine with role inference, tactical evaluation, and strategic planning. Difficulty remains fixed during play, and the engine does not learn persistently from opponents in released Solo gameplay.
+All six difficulties are powered by **KasaEngine 1.1**, a shared strategic engine with role inference, tactical evaluation, and strategic planning. Difficulty remains fixed during play, and the engine does not learn persistently from opponents in released Solo gameplay.
 
 Each installation starts with Kasa-obake unlocked. To unlock the next difficulty, win a Normal Solo match against the current difficulty on each of the three official boards. Unlocked difficulties persist across compatible updates.
 
@@ -120,7 +120,7 @@ The two factions are **Shinto** and **Buddhist**. Shinto moves first. In online 
 
 Each faction has six pieces: Fox, Koi, Dragon, Phoenix, Crane, and Deer. Each piece is randomly assigned one of the six roles, with **exactly one of every role per faction**. The identity of a piece does not determine its role. Each Ninja is also randomly assigned a specialization, and the two opposing Ninjas cannot have the same special role.
 
-You can see your own pieces' roles and abilities, but your opponent's roles remain hidden until revealed. **Revealed pieces remain revealed**, even if captured or reinforced.
+Initially, your own pieces' roles are **Hidden**. Click any friendly piece to reveal all of your own pieces' roles and abilities and commit to the match. Both players must reveal their roles before gameplay can begin. In Local, Practice and board playtests, your own pieces' roles and abilities are visible immediately. Your opponent's roles remain hidden until revealed. **Revealed pieces remain revealed**, even if captured or reinforced.
 
 Players alternate turns, taking one legal action at a time by moving, killing, frisking, reinforcing, or summoning. *There is no voluntary turn pass.*
 
@@ -299,19 +299,19 @@ A faction wins as soon as it satisfies an applicable win condition.
 | **Concede** | The opponent voluntarily concedes |
 | **Clock** | The opponent runs out of time |
 
-**There are no draws.** If both factions satisfy a win condition simultaneously, Buddhist wins. Online and Solo game-over screens display **YOU WIN** or **YOU LOST** from the player’s perspective. Local matches and replay viewers display the winning faction.
+**There are no draws.** If both factions satisfy a win condition simultaneously, Buddhist wins. Online and Solo game-over screens display **VICTORY** or **DEFEAT** from the player’s perspective. Local matches and replay viewers display the winning faction.
 
 ## **Match rules**
 
 - **Undo:** Both players must agree to reverse the most recent gameplay action. A declined Undo cannot be requested again by the same player until another gameplay action occurs. In Practice Solo, Undo needs no approval and restores the preceding human decision point, including any engine reply; it is available after a human action and can be repeated. Normal Solo disables Undo.
-- **Leave Match:** Each player may leave before their own first accepted gameplay action without a win, loss, statistics record, or saved replay, even if their opponent has already acted. Undo does not restore eligibility to leave without conceding. The remaining online player returns to the waiting lobby under the usual lobby ownership rules.
+- **Leave Match:** Each player may leave before revealing their own roles without a win, loss, statistics record, or saved replay. In Local, opening a private view automatically commits that player to the match. In Practice and board playtests, a player may leave before their first accepted gameplay action. Undo does not restore eligibility to leave without conceding. The remaining online player returns to the waiting lobby under the usual lobby ownership rules.
 - **Concede:** Either player may concede without the opponent's approval. Concession ends the match and cannot be undone.
-- **Rematch:** After a match ends, both players can agree to play again on the same board. Factions are swapped, and roles are randomized again. In Solo, the engine automatically accepts a rematch.
+- **Rematch:** After a match ends, both players can agree to play again on the same board. Factions are swapped, and roles are randomized again. Rematch requests expire after 30 seconds. A declined, expired, or withdrawn rematch request starts a 10-second cooldown for the requester. In Solo, the engine automatically accepts a rematch.
 - **Reveal Pieces:** After a match ends, both players can agree to reveal all pieces throughout the entire replay history. A declined request cannot be requested again by the same player. Undo is no longer available once all pieces are revealed. In Solo, the engine automatically accepts Reveal Pieces, allowing a fully revealed Public Replay to be saved locally; this does not publish or upload the replay.
 
 ### **Turn time limit**
 
-In the Host or Solo tab, select a turn time limit of 10 seconds, 20 seconds, 30 seconds, 1 minute, 2 minutes, a custom time limit (up to 59:59), or Unlimited (default). The custom time limit is 5 minutes if left blank. Shinto’s opening turn is untimed until the first accepted gameplay action. The timer then resets at the start of each turn, including Buddhist’s first turn. A player must complete their timed action, including any required revelation, before time runs out.
+In the Host or Solo tab, select a turn time limit of 10 seconds, 20 seconds, 30 seconds, 1 minute, 2 minutes, a custom time limit (up to 59:59), or Unlimited (default). The custom time limit is 5 minutes if left blank. The timer starts once both players have revealed their roles (or immediately upon Continue in Local), then resets at the start of each turn. In Practice, Shinto’s opening turn is untimed until the first accepted gameplay action. A player must complete their timed action, including any required revelation, before time runs out.
 
 The timer continues while viewing menus or replays. In Local mode, the next player's timer starts when they select **Continue**. An accepted Undo restores the previous turn's remaining time. In Solo, only the human player is subject to the selected turn time limit. The engine has a separate bounded computation budget and cannot lose by Clock; engine thinking time does not reduce the human timer.
 
@@ -334,6 +334,8 @@ Saved replays can be played, renamed, or deleted from the replay library using t
 Select **Chat** or press **T** to open chat in an online match. There is a button to mute/unmute the opponent's chat messages. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
 
 Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon to report the player, choose a reason, optionally add details, and confirm submission. Recent chat evidence may be included. Reports do not automatically result in bans.
+
+To report a bug, select **Report Bug** in Settings, choose a category, describe the issue (including how to reproduce it, if possible), optionally attach a saved replay (up to 4 MB), then confirm submission. An internet connection and registered account are required. Bug reports are private to Feudal administrators. Confirmed reports may qualify for the Silk crest.
 
 ### **Notes**
 
@@ -374,7 +376,7 @@ Non-Solo achievements are earned only in completed online matches. Solo achievem
 
 Achievements can only be earned on an **official board**, except Cartographer, which requires winning on a custom board. Custom board matches continue to contribute to eligible statistics.
 
-Matches ending by **Concede or Clock qualify for achievements only if at least 40 turns have been completed**, except Time's Up, which has no minimum turn requirement.
+Matches ending by **Concede or Clock qualify for earning achievements only if at least 40 turns have been completed**, except Time's Up, which has no minimum turn requirement. Losses by Concede or Clock reset applicable achievement winning streaks and The Gauntlet regardless of the number of completed turns.
 
 Updating KasaEngine resets only the Kasa-obake Awakened achievements and The Gauntlet. All other achievement progress and match statistics are preserved.
 
@@ -385,7 +387,7 @@ Achievements and cumulative progress are stored independently of statistics. Pra
 | Control | Function |
 | --- | --- |
 | Hover over a piece | View its known role and abilities |
-| Left-click a friendly piece | Select or deselect it |
+| Left-click a friendly piece | Reveal all friendly roles if Hidden; otherwise select or deselect it |
 | Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce |
 | Right-click a friendly Castle with the Shogun selected | Restore Castle Walls |
 | Right-click the Shogun with an eligible piece selected | Open spirit menu |
