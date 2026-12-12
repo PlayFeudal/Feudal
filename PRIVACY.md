@@ -24,6 +24,10 @@ Completed Online and Normal Solo match progression synchronizes across devices u
 
 Reports may contain the reporter's and reported player's UIDs and names, timestamps, reasons, optional details, room codes and available recent chat evidence. Compatible relay chat sessions maintain a recent evidence buffer of up to 50 messages for up to 15 minutes; evidence included in a report is retained with that report. Reports expire after 30 days under the relay's retention rules. Moderation records, including historical names, bans and audit information, are available to authorized administrators. Reports do not automatically result in bans.
 
+## Bug reports (introduced in v1.4.3)
+
+If you submit a bug report, Feudal stores your account UID and display name, description (including any reproduction details), category, game and engine versions, operating system, submission time and review status. A saved replay is attached only if you explicitly select and confirm it; it may contain player names, match information and revealed roles. Reports and attachments are private to authorized administrators and are kept for development review until deleted; they do not follow the 30-day moderation report retention period. A confirmed report may qualify for the publicly visible Silk crest. Reports do not automatically grant the crest. Do not include passwords, credentials or unnecessary personal information.
+
 ## Optional Solo diagnostics and board submissions
 
 You may opt in to sharing completed Normal Solo match summaries, full replay information (including hidden roles), and engine decision diagnostics to improve Feudal. Practice and incomplete matches are excluded. New diagnostic files omit player display names, UIDs, chat and notes; match identifiers, game versions, board information, gameplay events and engine decisions may remain. The relay processes a connection credential and a network-derived rate limit to prevent abuse. Submitted diagnostics expire after 90 days under the relay's retention rules. Solo remains playable offline, and diagnostic sharing is optional.
