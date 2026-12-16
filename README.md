@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.4.4
+**Rules version:** v1.4.5
 
 [Download Feudal](https://github.com/PlayFeudal/Feudal/releases/latest) · [Terms of Service](https://github.com/PlayFeudal/Feudal/blob/main/TERMS.md) · [Privacy Policy](https://github.com/PlayFeudal/Feudal/blob/main/PRIVACY.md)
 
@@ -86,7 +86,7 @@ In Local mode, the current player's view remains visible after their turn. Selec
 
 ### **Solo**
 
-In the **Solo** tab, select an engine difficulty, lobby type, board, and turn time limit, then select **Start Game**. Solo matches are offline and use the same gameplay rules as multiplayer matches. The engine cannot see unrevealed enemy roles or specializations. The last selected difficulty and Solo lobby type are remembered. **Normal** (default) disables Undo and counts completed matches toward Solo statistics. **Practice** enables Undo and excludes every match from statistics, even if Undo is never used. Both lobby types support replays and rematches.
+In the **Solo** tab, select an engine difficulty, lobby type, board, and turn time limit, then select **Start Game**. Solo matches are offline and use the same gameplay rules as multiplayer matches. The engine cannot see unrevealed enemy roles or specializations except at ??? difficulty. The last selected difficulty and Solo lobby type are remembered. **Normal** (default) disables Undo and counts completed matches toward Solo statistics. **Practice** enables Undo and excludes every match from statistics, even if Undo is never used. Both lobby types support replays and rematches.
 
 | Engine | Difficulty |
 | --- | --- |
@@ -97,9 +97,9 @@ In the **Solo** tab, select an engine difficulty, lobby type, board, and turn ti
 | **Amanojaku** | Master |
 | **Kasa-obake Awakened** | ??? |
 
-All six difficulties are powered by **KasaEngine 1.1**, a shared strategic engine with role inference, tactical evaluation, and strategic planning. Difficulty remains fixed during play, and the engine does not learn persistently from opponents in released Solo gameplay.
+All six difficulties are powered by **KasaEngine 2.0**, a shared strategic engine with role inference, tactical evaluation, and strategic planning. Difficulty remains fixed during play, and the engine does not learn persistently from opponents in released Solo gameplay.
 
-Each installation starts with Kasa-obake unlocked. To unlock the next difficulty, win a Normal Solo match against the current difficulty on each of the three official boards. Unlocked difficulties persist across compatible updates.
+Each installation starts with Kasa-obake unlocked. To unlock the next difficulty, win a Normal Solo match against the current difficulty on each of the five official boards. Unlocked difficulties persist across compatible updates.
 
 Players may opt in to sharing completed Normal Solo match summaries, full replays (including hidden roles), and engine decision diagnostics to improve future versions. Practice and incomplete matches are excluded. Solo remains fully playable offline. See the Privacy Policy for details.
 
@@ -109,7 +109,7 @@ Players may opt in to sharing completed Normal Solo match summaries, full replay
 | Tanuki | 200 ms |
 | Kitsune | 400 ms |
 | Satori | 800 ms |
-| Amanojaku | Adaptive, up to 4 s |
+| Amanojaku | Adaptive, up to 10 s |
 | Kasa-obake Awakened | Adaptive, up to 10 s |
 
 Factions are assigned randomly when starting a Solo match and swapped on rematch. The human player's perspective remains visible throughout the match. **Thinking…** appears during the engine's turn. Chat, ping indicators, and Pass View are not used in Solo.
@@ -139,17 +139,24 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Wind Shrine (-)** | Shrine ring with minus sign | Decreases the wind level by one while activated |
 | **Water Shrine** | Shrine ring with anchor | Permits entry onto Water |
 | **Water** | Breaking wave | Permits entry onto other Water and only one piece per faction may occupy or traverse Water at a time |
+| **Fire** | Red flame | Weakens pieces landing on it; already Weakened pieces entering Fire are killed, except Daimyo |
+| **Thicket** | Green bamboo | Causes Entangled when landed on or necessarily traversed, except Tengu |
+| **Debris** | Fractured stone | Ends movement on entry and limits movement from it to one tile, except Tengu |
+| **Fire Shrine** | Fire altar | Eruption while activated |
 
 | Connection | Appearance | Direct | Function |
 | --- | --- | --- | --- |
 | **Path** | Solid | Yes | N/A |
 | **Trench** | Dashed | No | Permits movement through enemy Castle Walls |
 | **Wind Path** | Wavy | Yes (directional) | Movement depends on the wind level |
+| **Slope** | Solid with two chevrons | Yes | Free downhill movement; can displace pieces farther downhill |
 
-- Moving across a connection costs one movement point, except when crossing a Wind Path during Turbo Winds without Tengu possession or when Kappa moves between Water tiles.
+- Moving across a connection costs one movement point, except when moving downhill on a Slope, crossing a Wind Path during Turbo Winds without Tengu possession, or when Kappa moves between Water tiles.
 - Pieces are considered directly adjacent if there is a direct connection from one piece's tile to the other's that permits traversal under the applicable connection and Water restrictions, regardless of destination occupancy. Direct adjacency may be directional.
 - Pieces normally cannot move through occupied tiles.
+- Moving through Thicket only causes Entangled if no legal route to the destination avoids Thicket.
 - Pieces can enter enemy Castle Walls through Trenches without destroying the walls.
+- Base, Castle, Castle Wall, Portal, and Water cure Weakened upon landing. 
 - Pieces starting on a Castle or Castle Wall *at the very beginning of the game* have a default movement of 1-2 tiles, regardless of role.
 - The same complete game state may occur **at most three times**. An action that would produce a fourth occurrence is illegal.
 
@@ -160,6 +167,8 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Hachiman Battlefield** | 6 × 10 | Castle Walls and Portals |
 | **Fujin Valley** | 8 × 10 | Portals, Wind Paths, and Wind Shrines |
 | **Ryujin Islands** | 8 × 11 | Water, Water Shrines, and Wind Paths |
+| **Kagutsuchi Mountain** | 8 × 10 | Fire, Debris, Fire Shrines, Slopes, Trenches, and Portals |
+| **Inari Forest** | 12 × 9 | Thicket, Trenches, Water, Water Shrines, Fire, Debris, Fire Shrines, and Slopes |
 
 ### **Wind level**
 
@@ -177,11 +186,24 @@ Positive and negative Wind Shrines can only be activated when they are occupied 
 
 Wind Paths cannot connect orthogonally adjacent tiles. Pieces possessed by Tengu treat Wind Paths as normal Paths, regardless of the wind level.
 
+### **Slopes**
+
+Pieces can move downhill along a Slope without spending movement points, but moving uphill costs one movement point. Moving downhill into an occupied tile can push friendly or enemy pieces farther downhill, preserving their order. Each displacement follows another downhill Slope, and requires sufficient space and legal terrain for every displaced piece.
+
+Slopes are direct connections in both directions. Clicking an occupied tile prioritizes a legal Slope push; if no push is possible, the normal action applies. Hold Shift while clicking to bypass a Slope push and perform the normal Kill or Frisk action instead, if legal.
+
+After the first push, the moving piece may continue downhill along the same chain but cannot change to another type of connection during that action. If an empty destination is also reachable without pushing, the non-pushing route takes precedence. Otherwise, multiple legal push routes are resolved in board-coordinate order. Displacement into an enemy Castle counts as infiltration. A Slope has a single downhill direction, each tile may have at most one outgoing Slope, and downhill cycles are not allowed.
+
+### **Eruption**
+
+Fire Shrines can only be activated when they are occupied by a piece that started on a Castle or Castle Wall *at the very beginning of the game*.  Eruption remains active while at least one eligible living piece occupies a Fire Shrine. All Debris becomes Fire during eruption. Pieces already on Debris are immediately affected by Fire, as if they had landed on it. When the last eligible piece leaves a Fire Shrine or is removed, eruption ends and Fire Shrines cannot activate for two completed turns. A piece that lands on a Shrine during cooldown must leave and land on a Shrine again after cooldown expires to activate eruption.
+
 ### **Status effects**
 
 | Status | Effect |
 | --- | --- |
-| **Weakened** | Movement range is capped at 1 tile per turn; cannot kill, frisk, reinforce, or summon |
+| **Weakened** | Movement range is capped at 1 tile per turn; cannot kill, frisk, or reinforce |
+| **Entangled** | Cannot move or perform any actions during its faction's next turn |
 
 ## **Roles**
 
@@ -255,14 +277,21 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 | Spirit | Ability | Additional summoning condition |
 | --- | --- | --- |
 | **Yokai** | Move 1-3 tiles per turn | None |
-| **Tengu** | Move through occupied tiles; ignore Castle Wall, Wind Path, and Water functions | None |
-| **Kappa** | Cannot be killed on Water, moves between Water tiles without movement cost, and occupies Water without a ship; can only leave Water through Water Shrines and becomes Weakened on land | Shogun has occupied Water for at least three consecutive turns of its faction and recipient occupies a Water Shrine |
+| **Tengu** | Move through occupied tiles; ignore Castle Wall, Wind Path, Water, Fire, Thicket, and Debris functions | None |
+| **Kappa** | Cannot be killed on Water, moves between Water tiles without movement cost, and occupies Water without a ship; can only leave Water through Water Shrines, becomes Weakened on Fields | Shogun has occupied Water for at least three consecutive turns of its faction and recipient occupies a Water Shrine |
+| **Oni** | Can push friendly and enemy pieces, cannot kill or frisk, and cannot become Weakened | Shogun has occupied Fire for at least three consecutive turns of its faction |
 
 **Only one spirit** can be active across the entire battlefield at a time. When its host is killed, the spirit disappears.
 
 To summon, select the piece that will be possessed, *right-click* the Shogun, and choose one of the spirits.
 
-Kappa cannot leave Water after entering or traversing it in the same turn. Its movement ends when it leaves Water onto a Water Shrine. It cannot kill or frisk pieces on land. A Kappa entering Water from a Water Shrine can continue moving between Water tiles without movement cost.
+Tengu possession immediately cures Entangled.
+
+Kappa cannot leave Water after entering or traversing it in the same turn. Its movement ends when it leaves Water onto a Water Shrine. Kappa can kill and frisk when not Weakened, including on healing tiles. A Kappa entering Water from a Water Shrine can continue moving between Water tiles without movement cost.
+
+### **Pushing**
+
+Oni may use its movement allowance to approach a friendly or enemy piece, then enter its tile and displace the occupying piece along a traversable connection to an unoccupied tile. The displacement must respect the displaced piece's terrain restrictions and cannot return toward the approach tile or the original position of Oni. The player selects the displaced piece's destination. Pushing costs no additional movement points and ends the action. Ordinary Oni pushes displace one piece only and downhill Slope pushes follow the normal automatic chain rules. Oni cannot kill, frisk, or break walls and may itself be pushed. Oni possession immediately cures Weakened.
 
 ### **Danger**
 
@@ -347,7 +376,9 @@ Notes are **private** and can be edited during either player's turn without affe
 
 ### **Indicators**
 
-**Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, and purple for possession.
+**Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, and purple for possession. When a Castle Wall is destroyed, only the Castle Wall's tile is indicated.
+
+Hover over a tile to highlight its connections in red.
 
 In online matches, **ping indicators** appear beside both players’ display names. Hover over an indicator to view the corresponding ping in milliseconds. Hover over your own indicator to also view the response time of your last action.
 
@@ -370,7 +401,7 @@ Statistics are stored locally and preserved across updates. Opponents are identi
 
 ## **Achievements**
 
-Select the trophy beside Statistics on the main menu to view the **85 achievements**, organized into General, Strategy, Roles, Spirits, Boards, and Solo. Locked hidden achievements show their names but conceal their conditions and progress until unlocked.
+Select the trophy beside Statistics on the main menu to view the **105 achievements**, organized into General, Strategy, Roles, Spirits, Boards, and Solo. Locked hidden achievements show their names but conceal their conditions and progress until unlocked.
 
 Non-Solo achievements are earned only in completed online matches. Solo achievements require completed Normal Solo matches. 
 
@@ -386,11 +417,14 @@ Achievements and cumulative progress are stored independently of statistics. Pra
 
 | Control | Function |
 | --- | --- |
+| Hover over a tile | Highlight its connections |
 | Hover over a piece | View its known role and abilities |
 | Left-click a friendly piece | Reveal all friendly roles if Hidden; otherwise select or deselect it |
-| Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce |
+| Click a destination or drag a piece onto it | Move, kill, frisk, or reinforce; prioritize Slope pushes |
+| Shift + click an occupied tile | Bypass a Slope push and perform the normal Kill or Frisk action |
 | Right-click a friendly Castle with the Shogun selected | Restore Castle Walls |
 | Right-click the Shogun with an eligible piece selected | Open spirit menu |
+| Click an occupied tile with Oni selected, then click a legal displacement tile | Push; right-click to cancel destination selection |
 | Right-click an enemy piece | Open its notes |
 | Click an unrevealed enemy after Daimyo infiltration | Reveal that piece |
 | Left / Right arrows | Browse replay history |
@@ -420,11 +454,11 @@ A valid board must have:
 - No Wind Paths between orthogonally adjacent tiles.
 - Every existing tile mutually reachable through paths, trenches, or Wind Paths, ignoring wind direction for validation. Water can only be entered from Water Shrines or other Water tiles.
 
-The tools are divided into **Tiles**, **Connections**, and **Selection**. Select is the default tool. Click the selected tool again to return to Select, except the Shrine tool cycles through positive Wind Shrine, negative Wind Shrine, and Water Shrine. Switching between Select and Move preserves the current selection.
+The tools are divided into **Tiles**, **Connections**, **Elements**, and **Selection**. Select is the default tool. Click the selected tool again to return to Select, except the Shrine tool cycles through positive Wind Shrine, negative Wind Shrine, Water Shrine, and Fire Shrine. Switching between Select and Move preserves the current selection.
 
 Click a cell or drag across a region with Select to select cells, including empty cells. Hold Shift to add or remove individual cells or regions from the selection. With Move, drag from within the selection to move it. If nothing is selected, Move can select a single cell. Moving a selection preserves its connections, while copying a selection preserves the connections between its copied tiles.
 
-Select **Symmetry** to cycle between None, Horizontal, Vertical, Horizontal and Vertical, and Rotational symmetry. Symmetry applies to tile placement, erasing, and connections. Wind Path directions are mirrored accordingly.
+Select **Symmetry** to cycle between None, Horizontal, Vertical, Horizontal and Vertical, and Rotational symmetry. Symmetry applies to tile placement, erasing, and connections. Wind Path and Slope directions are mirrored accordingly.
 
 Drag a handle on any edge of the board to add or remove rows or columns, then confirm the new dimensions. Tiles and connections outside the new bounds are removed when reducing the board size.
 
@@ -433,9 +467,9 @@ Drag a handle on any edge of the board to add or remove rows or columns, then co
 | Click with a tile tool | Place or replace a tile; clicking a matching tile selects it instead |
 | Drag with a tile tool | Fill empty cells; Castle and Castle Wall can also replace each other |
 | Click two tiles with Path selected | Toggle a chain of Paths through all existing tiles on the straight line between them |
-| Click two tiles with Trench or Wind Path selected | Toggle their connection |
+| Click two tiles with Trench, Wind Path or Slope selected | Toggle their connection |
 | Drag with Path selected | Connect consecutive tiles along the stroke |
-| Drag with Trench or Wind Path selected | Connect the first tile to the last tile (directional for Wind Paths) |
+| Drag with Trench, Wind Path or Slope selected | Connect the first tile to the last tile (directional for Wind Paths and Slopes) |
 | Right-click or right-drag | Erase tiles and their connections without changing tools |
 | Click or drag with Eraser selected | Erase tiles and their connections |
 | Click or drag with Select selected | Select a cell or rectangular region |
@@ -468,6 +502,6 @@ Select **Playtest** to start a Local match on the current board without saving i
 ## **Credits**
 
 - **Game design and development:** PlayFeudal
-- **Music:** *Eight Heavenly Banners* by PlayFeudal
+- **Music:** *Eight Heavenly Banners* and *Spirits in the Wind* by PlayFeudal
 
 Built with [Processing](https://processing.org/).
