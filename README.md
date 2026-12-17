@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.4.6
+**Rules version:** v1.4.7
 
 [Download Feudal](https://github.com/PlayFeudal/Feudal/releases/latest) · [Terms of Service](https://github.com/PlayFeudal/Feudal/blob/main/TERMS.md) · [Privacy Policy](https://github.com/PlayFeudal/Feudal/blob/main/PRIVACY.md)
 
@@ -359,6 +359,8 @@ Select **Save Replay** after a match ends to save the replay as a *Personal Repl
 Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library. Use the timeline or playback controls to browse a replay manually or automatically. Click the playback speed multiplier to cycle through 0.5×, 1×, 2×, and 4×. The selected speed is remembered and applies to both replay viewers.
 
 ### **Chat**
+
+Friends can send direct messages through the chat icon in the Friends menu. Direct messages are automatically deleted after 7 days, except evidence included in a player report.
 
 Select **Chat** or press **T** to open chat in an online match. There is a button to mute/unmute the opponent's chat messages. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
 
