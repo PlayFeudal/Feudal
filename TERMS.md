@@ -1,6 +1,6 @@
 # Feudal — Terms of Service
 
-Effective December 10, 2026
+Effective December 17, 2026
 
 These terms describe the conditions for using Feudal and its online services, operated by PlayFeudal. The [Privacy Policy](PRIVACY.md) explains how player information is handled.
 
