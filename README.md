@@ -438,6 +438,8 @@ Achievements and cumulative progress are stored independently of statistics. Pra
 | Space | Toggle autoplay in online, Solo, or saved replays |
 | Space / Enter | Pass View or Continue in Local mode |
 | T | Open or toggle chat in online mode, when not typing |
+| Up / Down arrows | Scroll through the Rulebook |
+| Shift + Up / Down arrows | Jump to the top or bottom of the Rulebook |
 | Ctrl / Cmd + F | Search the Rulebook or replay library while it is open |
 | Enter / Shift + Enter | Find the next or previous match while searching the Rulebook or replay library |
 | Space | View a single selected replay in the replay library |
