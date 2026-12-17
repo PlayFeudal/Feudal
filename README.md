@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.4.5
+**Rules version:** v1.4.6
 
 [Download Feudal](https://github.com/PlayFeudal/Feudal/releases/latest) · [Terms of Service](https://github.com/PlayFeudal/Feudal/blob/main/TERMS.md) · [Privacy Policy](https://github.com/PlayFeudal/Feudal/blob/main/PRIVACY.md)
 
@@ -362,6 +362,8 @@ Saved replays can be played, renamed, or deleted from the replay library using t
 
 Select **Chat** or press **T** to open chat in an online match. There is a button to mute/unmute the opponent's chat messages. The chat panel displays a typing indicator while the opponent is actively editing a message; it disappears after inactivity, sending, or disconnection.
 
+Type an emoji shortcode such as `:skull:` or `:fire:` in chat. Type `:` followed by a letter to search for emojis, use the arrow keys to select a suggestion, and press Tab or Enter to insert it. Esc closes the suggestions. Pasted Unicode emojis are also supported.
+
 Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon to report the player, choose a reason, optionally add details, and confirm submission. Recent chat evidence may be included. Reports do not automatically result in bans.
 
 To report a bug, select **Report Bug** in Settings, choose a category, describe the issue (including how to reproduce it, if possible), optionally attach a saved replay (up to 4 MB), then confirm submission. An internet connection and registered account are required. Bug reports are private to Feudal administrators. Confirmed reports may qualify for the Silk crest.
@@ -502,6 +504,7 @@ Select **Playtest** to start a Local match on the current board without saving i
 ## **Credits**
 
 - **Game design and development:** PlayFeudal
+- **Emoji graphics:** [Twemoji](https://github.com/jdecked/twemoji) by Twitter and Twemoji contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shortcode data adapted from [EmojiBase](https://github.com/milesj/emojibase) (MIT).
 - **Music:** *Eight Heavenly Banners* and *Spirits in the Wind* by PlayFeudal
 
 Built with [Processing](https://processing.org/).
