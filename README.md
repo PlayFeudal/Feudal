@@ -278,7 +278,7 @@ A faction may sacrifice its living, *unrevealed* Shogun to summon a spirit that 
 | --- | --- | --- |
 | **Yokai** | Move 1-3 tiles per turn | None |
 | **Tengu** | Move through occupied tiles; ignore Castle Wall, Wind Path, Water, Fire, Thicket, and Debris functions | None |
-| **Kappa** | Cannot be killed on Water, moves between Water tiles without movement cost, and occupies Water without a ship; can only leave Water through Water Shrines, becomes Weakened on Fields | Shogun has occupied Water for at least three consecutive turns of its faction and recipient occupies a Water Shrine |
+| **Kappa** | Cannot be killed on Water, moves between Water tiles without movement cost, and occupies Water without a ship; can only leave Water through Water Shrines, becomes Weakened on Fields | Shogun has occupied Water for at least three consecutive turns of its faction |
 | **Oni** | Can push friendly and enemy pieces, cannot kill or frisk, and cannot become Weakened | Shogun has occupied Fire for at least three consecutive turns of its faction |
 
 **Only one spirit** can be active across the entire battlefield at a time. When its host is killed, the spirit disappears.
