@@ -1,6 +1,6 @@
 # Feudal — Privacy Policy
 
-Effective December 10, 2026
+Effective December 17, 2026
 
 This policy describes how PlayFeudal handles information when you use Feudal and its online services. See the [Terms of Service](TERMS.md) for conditions of use.
 
@@ -12,7 +12,7 @@ Account registration, failed login attempts and display name changes are rate-li
 
 ## Online play and social features
 
-Public and Private lobbies use a Cloudflare-hosted relay. The service processes connection information, room and match information, compatible game versions, player identities, chat and social interactions as needed to operate these features. Public room listings and player profiles expose relevant public game information, including display names and equipped crests and colors. Profile and social features also process friends, blocks, invitations and presence information.
+Public and Private lobbies use a Cloudflare-hosted relay. The service processes connection information, room and match information, compatible game versions, player identities, chat and social interactions as needed to operate these features. Public room listings and player profiles expose relevant public game information, including display names and equipped crests and colors. Profile and social features also process friends, blocks, invitations and presence information. Friends-only direct messages are stored on the relay, expire after 7 days, and may be included in a player report. Typing notifications are not stored.
 
 The relay uses IP addresses to derive keyed network identifiers for moderation and rate limiting. The most recent network association expires after 30 days without a new connection. Ban records and moderation audit records may be retained separately. Direct IP play exposes the network address needed to connect to the other player.
 
@@ -22,9 +22,9 @@ Completed Online and Normal Solo match progression synchronizes across devices u
 
 ## Reports and moderation
 
-Reports may contain the reporter's and reported player's UIDs and names, timestamps, reasons, optional details, room codes and available recent chat evidence. Compatible relay chat sessions maintain a recent evidence buffer of up to 50 messages for up to 15 minutes; evidence included in a report is retained with that report. Reports expire after 30 days under the relay's retention rules. Moderation records, including historical names, bans and audit information, are available to authorized administrators. Reports do not automatically result in bans.
+Reports may contain the reporter's and reported player's UIDs and names, timestamps, reasons, optional details, room codes and available recent chat evidence. Compatible relay chat sessions maintain a recent evidence buffer of up to 50 messages for up to 15 minutes; direct-message reports may include up to 50 messages from the preceding 7 days. Evidence included in a report is retained with that report. Reports expire after 30 days under the relay's retention rules. Moderation records, including historical names, bans and audit information, are available to authorized administrators. Reports do not automatically result in bans.
 
-## Bug reports (introduced in v1.4.3)
+## Bug reports
 
 If you submit a bug report, Feudal stores your account UID and display name, description (including any reproduction details), category, game and engine versions, operating system, submission time and review status. A saved replay is attached only if you explicitly select and confirm it; it may contain player names, match information and revealed roles. Reports and attachments are private to authorized administrators and are kept for development review until deleted; they do not follow the 30-day moderation report retention period. A confirmed report may qualify for the publicly visible Silk crest. Reports do not automatically grant the crest. Do not include passwords, credentials or unnecessary personal information.
 
