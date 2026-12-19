@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.4.7
+**Rules version:** v1.4.8
 
 [Download Feudal](https://github.com/PlayFeudal/Feudal/releases/latest) · [Terms of Service](https://github.com/PlayFeudal/Feudal/blob/main/TERMS.md) · [Privacy Policy](https://github.com/PlayFeudal/Feudal/blob/main/PRIVACY.md)
 
@@ -54,14 +54,14 @@ Settings, custom boards, saved replays, statistics, achievements, and account da
 
 | Platform | User data folder |
 | --- | --- |
-| **macOS** | `~/Library/Application Support/Feudal/` |
+| **macOS** | `\~/Library/Application Support/Feudal/` |
 | **Windows** | `%APPDATA%\Feudal\` |
 
 Custom boards and saved replays are stored in the `Boards` and `Replays` folders, respectively. Existing user data is migrated automatically when updating from older releases.
 
 ### **Playing a match**
 
-In the **Host** tab, select a lobby type, board, and turn time limit, then start hosting.
+In the **Host** tab, select a lobby type, game mode, board, and turn time limit, then start hosting. Standard begins with two setup phases before normal gameplay. Random skips these phases.
 
 | Lobby type | Instructions |
 | --- | --- |
@@ -70,23 +70,25 @@ In the **Host** tab, select a lobby type, board, and turn time limit, then start
 | **Direct IP** | Share your reachable IP address with the other player. |
 | **Local** | Start a two-player match on the same device. No network connection is needed. |
 
-In the **Join** tab, enter a room code, IP address, or hostname, then select **Join**. You can also select an available lobby from **Public Rooms** or select **Join Random Game** to join a random available public lobby. Room codes are not case-sensitive.
+In the **Join** tab, enter a room code, IP address, or hostname, then select **Join**. You can also select an available lobby from **Public Rooms**, which lists the host, board, turn time limit, game mode, and room code, or select **Join Random Game** to join a random available public lobby. Room codes are not case-sensitive.
 
 Public and Private lobbies do not require port forwarding. Direct IP uses port `21826` and requires a reachable connection over a trusted network. Online players must use compatible versions, builds and network protocols. Compatible special editions can play together. The host must keep Feudal running throughout the match.
 
 Bans restrict Public and Private hosting, joining and reconnection, but do not restrict Direct IP, Local or Solo play. See the Privacy Policy for moderation and data retention details.
 
-Open **Profile** from the identity panel in the Host or Join tab. A registered account is required to play. Log in or create an account when starting Feudal without a saved session. Registered names are unique (case-insensitive), 3–20 characters, and allow English letters, numbers, hyphens and spaces. Typing an underscore enters a space.
+Open **Profile** from the top left of the main menu. A registered account is required to play. Log in or create an account when starting Feudal without a saved session. Registered names are unique (case-insensitive), 3–20 characters, and allow English letters, numbers, hyphens and spaces. Typing an underscore enters a space.
 
-Initial login and registration require an internet connection, but Local and Solo play remain available offline after login. Contact the administrator for password resets if account ownership can be established. Profile supports account switching, crest and color selection, player search and account management. Up to six accounts may be saved per device user. Signing out frees an account slot. Display names may be changed once every 24 hours. Account registration and failed login attempts are rate-limited. Completed Online and Normal Solo match progression synchronizes across devices using the same account.
+Initial login and registration require an internet connection, but Local and Solo play remain available offline after login. Contact the administrator for password resets if account ownership can be established.
+
+Profile supports account switching, crest and color selection, player search and account management. Up to six accounts may be saved per device user. Signing out frees an account slot. Display names may be changed once every 24 hours. Account registration and failed login attempts are rate-limited. Completed Online and non-Practice Solo match progression synchronizes across devices using the same account.
 
 Signing out requires an internet connection and successful synchronization. Replays, custom boards and settings are preserved; logging back in restores synchronized progression. Deleting an account requires password confirmation and permanently removes account progression. See the Privacy Policy for details.
 
-In Local mode, the current player's view remains visible after their turn. Select **Pass View** or press **Space** or **Enter** to hide the board. The next player selects **Continue** or presses either key again to see their own perspective. Passing the view does not pass the turn.
+In Local mode, the current player's view remains visible after their turn. Select **Pass View** or press **Space** or **Enter** to hide the board. The next player selects **Continue** or presses either key again to see their own perspective. Passing the view does not pass the turn. Pass View is also available during Draft and Disruption.
 
 ### **Solo**
 
-In the **Solo** tab, select an engine difficulty, lobby type, board, and turn time limit, then select **Start Game**. Solo matches are offline and use the same gameplay rules as multiplayer matches. The engine cannot see unrevealed enemy roles or specializations except at ??? difficulty. The last selected difficulty and Solo lobby type are remembered. **Normal** (default) disables Undo and counts completed matches toward Solo statistics. **Practice** enables Undo and excludes every match from statistics, even if Undo is never used. Both lobby types support replays and rematches.
+In the **Solo** tab, select an engine difficulty, board, turn time limit, and game mode, then select **Start Game**. Solo matches are offline and use the same gameplay rules as multiplayer matches. The engine cannot see unrevealed enemy roles or specializations except at ??? difficulty. The last selected difficulty and Solo game mode are remembered. **Standard** (default) and **Random** disable Undo and count completed matches toward Solo statistics. **Practice** has unlimited time for Draft and Disruption, enables Undo, and excludes every match from statistics and achievements, even if Undo is never used. All game modes support replays and rematches.
 
 | Engine | Difficulty |
 | --- | --- |
@@ -99,9 +101,9 @@ In the **Solo** tab, select an engine difficulty, lobby type, board, and turn ti
 
 All six difficulties are powered by **KasaEngine 2.0**, a shared strategic engine with role inference, tactical evaluation, and strategic planning. Difficulty remains fixed during play, and the engine does not learn persistently from opponents in released Solo gameplay.
 
-Each installation starts with Kasa-obake unlocked. To unlock the next difficulty, win a Normal Solo match against the current difficulty on each of the five official boards. Unlocked difficulties persist across compatible updates.
+Each installation starts with Kasa-obake unlocked. To unlock the next difficulty, win a non-Practice Solo match against the current difficulty on each of the five official boards. Unlocked difficulties persist across compatible updates.
 
-Players may opt in to sharing completed Normal Solo match summaries, full replays (including hidden roles), and engine decision diagnostics to improve future versions. Practice and incomplete matches are excluded. Solo remains fully playable offline. See the Privacy Policy for details.
+Players may opt in to sharing completed non-Practice Solo match summaries, full replays (including hidden roles), and engine decision diagnostics to improve future versions. Practice and incomplete matches are excluded. Solo remains fully playable offline. See the Privacy Policy for details.
 
 | Engine | Computation limit |
 | --- | ---: |
@@ -120,9 +122,19 @@ The two factions are **Shinto** and **Buddhist**. Shinto moves first. In online 
 
 Each faction has six pieces: Fox, Koi, Dragon, Phoenix, Crane, and Deer. Each piece is randomly assigned one of the six roles, with **exactly one of every role per faction**. The identity of a piece does not determine its role. Each Ninja is also randomly assigned a specialization, and the two opposing Ninjas cannot have the same special role.
 
-Initially, your own pieces' roles are **Hidden**. Click any friendly piece to reveal all of your own pieces' roles and abilities and commit to the match. Both players must reveal their roles before gameplay can begin. In Local, Practice and board playtests, your own pieces' roles and abilities are visible immediately. Your opponent's roles remain hidden until revealed. **Revealed pieces remain revealed**, even if captured or reinforced.
+In **Standard** (default), players can swap roles during Draft and Disruption before gameplay begins. In **Random**, roles are randomly assigned and both setup phases are skipped. In **Practice**, Draft and Disruption have no time limit.
+
+In Random, except in Local and board playtests, your own pieces' roles are initially **Hidden**. Click any friendly piece to reveal all of your own pieces' roles and abilities and commit to the match. Both players must reveal their roles before gameplay can begin. In Local, Standard, Practice and board playtests, your own pieces' roles and abilities are visible immediately. Your opponent's roles remain hidden until revealed. **Revealed pieces remain revealed**, even if captured or reinforced.
 
 Players alternate turns, taking one legal action at a time by moving, killing, frisking, reinforcing, or summoning. *There is no voluntary turn pass.*
+
+### **Draft**
+
+During **Draft** in Standard, each player has 1 minute to swap the roles of their own pieces, then 30 seconds to make up to three swaps of the opponent’s hidden roles in **Disruption**. Practice follows the same rules without time limits for either phase.
+
+Select two pieces to swap roles without moving them; Ninja specializations follow the role. Press Ctrl/Cmd+Z to undo your last swap within the current phase, or select **Ready** to finish early. In Standard, time expiration automatically readies the player. In Practice, select **Ready** to proceed without a countdown.
+
+Disruption swaps take effect when both players finish; the regular turn timer and replay begin after setup. In Standard, leaving before your first Ready does not record a loss; after readying, leaving is a concession. Local players take turns privately during each phase.
 
 ## **Boards and movement**
 
@@ -143,7 +155,6 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 | **Thicket** | Green bamboo | Causes Entangled when landed on or necessarily traversed, except Tengu |
 | **Debris** | Fractured stone | Ends movement on entry and limits movement from it to one tile, except Tengu |
 | **Fire Shrine** | Fire altar | Eruption while activated |
-
 | Connection | Appearance | Direct | Function |
 | --- | --- | --- | --- |
 | **Path** | Solid | Yes | N/A |
@@ -156,7 +167,7 @@ A board consists of tiles joined by connections. Two tiles that appear next to e
 - Pieces normally cannot move through occupied tiles.
 - Moving through Thicket only causes Entangled if no legal route to the destination avoids Thicket.
 - Pieces can enter enemy Castle Walls through Trenches without destroying the walls.
-- Base, Castle, Castle Wall, Portal, and Water cure Weakened upon landing. 
+- Base, Castle, Castle Wall, Portal, and Water cure Weakened upon landing.
 - Pieces starting on a Castle or Castle Wall *at the very beginning of the game* have a default movement of 1-2 tiles, regardless of role.
 - The same complete game state may occur **at most three times**. An action that would produce a fourth occurrence is illegal.
 
@@ -196,7 +207,7 @@ After the first push, the moving piece may continue downhill along the same chai
 
 ### **Eruption**
 
-Fire Shrines can only be activated when they are occupied by a piece that started on a Castle or Castle Wall *at the very beginning of the game*.  Eruption remains active while at least one eligible living piece occupies a Fire Shrine. All Debris becomes Fire during eruption. Pieces already on Debris are immediately affected by Fire, as if they had landed on it. When the last eligible piece leaves a Fire Shrine or is removed, eruption ends and Fire Shrines cannot activate for two completed turns. A piece that lands on a Shrine during cooldown must leave and land on a Shrine again after cooldown expires to activate eruption.
+Fire Shrines can only be activated when they are occupied by a piece that started on a Castle or Castle Wall *at the very beginning of the game*. Eruption remains active while at least one eligible living piece occupies a Fire Shrine. All Debris becomes Fire during eruption. Pieces already on Debris are immediately affected by Fire, as if they had landed on it. When the last eligible piece leaves a Fire Shrine or is removed, eruption ends and Fire Shrines cannot activate for two completed turns. A piece that lands on a Shrine during cooldown must leave and land on a Shrine again after cooldown expires to activate eruption.
 
 ### **Status effects**
 
@@ -297,7 +308,7 @@ Oni may use its movement allowance to approach a friendly or enemy piece, then e
 
 A Shogun is **in danger** if an enemy piece is directly adjacent toward it. The enemy's role and ability to attack do not matter. A Shogun **cannot reinforce or summon spirits** while it is in danger.
 
-## **Castle Infiltration**
+## **Castle infiltration**
 
 Entering an enemy Castle reveals the infiltrating piece and grants a role-specific bonus ability. Pieces entering enemy Castle Walls through Trenches or while possessed by Tengu also infiltrate them. Passing through an enemy Castle or Castle Wall without ending the action on it does not grant an infiltration bonus.
 
@@ -328,27 +339,27 @@ A faction wins as soon as it satisfies an applicable win condition.
 | **Concede** | The opponent voluntarily concedes |
 | **Clock** | The opponent runs out of time |
 
-**There are no draws.** If both factions satisfy a win condition simultaneously, Buddhist wins. Online and Solo game-over screens display **VICTORY** or **DEFEAT** from the player’s perspective. Local matches and replay viewers display the winning faction.
+**There are no draws.** If both factions satisfy a win condition simultaneously, Buddhist wins. Online, Solo, spectator, Personal Replay, and Spectator Replay game-over screens display **VICTORY** or **DEFEAT** from the viewed player’s perspective. Local matches and their replays, as well as Public Replays, display the winning faction.
 
 ## **Match rules**
 
-- **Undo:** Both players must agree to reverse the most recent gameplay action. A declined Undo cannot be requested again by the same player until another gameplay action occurs. In Practice Solo, Undo needs no approval and restores the preceding human decision point, including any engine reply; it is available after a human action and can be repeated. Normal Solo disables Undo.
-- **Leave Match:** Each player may leave before revealing their own roles without a win, loss, statistics record, or saved replay. In Local, opening a private view automatically commits that player to the match. In Practice and board playtests, a player may leave before their first accepted gameplay action. Undo does not restore eligibility to leave without conceding. The remaining online player returns to the waiting lobby under the usual lobby ownership rules.
+- **Undo:** Both players must agree to reverse the most recent gameplay action. A declined Undo cannot be requested again by the same player until another gameplay action occurs. In Practice Solo, Undo needs no approval and restores the preceding human decision point, including any engine reply; it is available after a human action and can be repeated. Standard and Random Solo disable Undo.
+- **Leave Match:** In Random, each player may leave before revealing their own roles without a win, loss, statistics record, or saved replay. In Random Local, opening a private view automatically commits that player to the match. In Standard, leaving before the first Ready does not record a loss. In Practice and board playtests, a player may leave before their first accepted gameplay action. Undo does not restore eligibility to leave without conceding. The remaining online player returns to the waiting lobby under the usual lobby ownership rules.
 - **Concede:** Either player may concede without the opponent's approval. Concession ends the match and cannot be undone.
 - **Rematch:** After a match ends, both players can agree to play again on the same board. Factions are swapped, and roles are randomized again. Rematch requests expire after 30 seconds. A declined, expired, or withdrawn rematch request starts a 10-second cooldown for the requester. In Solo, the engine automatically accepts a rematch.
 - **Reveal Pieces:** After a match ends, both players can agree to reveal all pieces throughout the entire replay history. A declined request cannot be requested again by the same player. Undo is no longer available once all pieces are revealed. In Solo, the engine automatically accepts Reveal Pieces, allowing a fully revealed Public Replay to be saved locally; this does not publish or upload the replay.
 
 ### **Turn time limit**
 
-In the Host or Solo tab, select a turn time limit of 10 seconds, 20 seconds, 30 seconds, 1 minute, 2 minutes, a custom time limit (up to 59:59), or Unlimited (default). The custom time limit is 5 minutes if left blank. The timer starts once both players have revealed their roles (or immediately upon Continue in Local), then resets at the start of each turn. In Practice, Shinto’s opening turn is untimed until the first accepted gameplay action. A player must complete their timed action, including any required revelation, before time runs out.
+In the Host or Solo tab, choose Unlimited (default), 10 seconds, 30 seconds, 1 minute, and a custom time limit (2 minutes by default, up to 59:59). Click the custom field to edit it. The timer starts once both players have completed setup in Standard or Practice or revealed their roles in Random, then resets at the start of each turn. A player must complete all actions before time runs out.
 
-The timer continues while viewing menus or replays. In Local mode, the next player's timer starts when they select **Continue**. An accepted Undo restores the previous turn's remaining time. In Solo, only the human player is subject to the selected turn time limit. The engine has a separate bounded computation budget and cannot lose by Clock; engine thinking time does not reduce the human timer.
+The timer continues while viewing menus or replays. In Local mode, after the opening turn, the next player's timer starts when they select **Continue**. An accepted Undo restores the previous turn's remaining time.
 
 ### **Disconnects**
 
 **Online matches pause if a player disconnects.** Automatic reconnection is available while the original host remains running and the reserved seat is valid. Manually rejoining using the same room code or host address may also restore the match. Leaving a completed match requires confirmation.
 
-If a player leaves after a match ends, the remaining player returns to the waiting screen after 5 seconds. In Public and Private lobbies, the room code, board, and turn time limit are retained, and the remaining player becomes the host. Public lobbies are listed again in Public Rooms. Private lobbies still require host approval. In Direct IP lobbies, the lobby reopens only if the original host remains. A new match begins with randomly assigned factions once another player joins.
+If a player leaves after a match ends, the remaining player returns to the waiting screen after 5 seconds. In Public and Private lobbies, the room code, board, game mode, and turn time limit are retained, and the remaining player becomes the host. Public lobbies are listed again in Public Rooms. Private lobbies still require host approval. In Direct IP lobbies, the lobby reopens only if the original host remains. A new match begins with randomly assigned factions once another player joins.
 
 ### **Replay**
 
@@ -356,7 +367,9 @@ If a player leaves after a match ends, the remaining player returns to the waiti
 
 Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Personal replays are shown in black, and Public replays are shown in red. Saved replays include the display names of both players, or their faction names in Local mode. Solo replays use the saved display name (or Guest if blank) and the selected engine name. Default filenames include the players’ names, board, replay type, date and time.
 
-Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library. Use the timeline or playback controls to browse a replay manually or automatically. Click the playback speed multiplier to cycle through 0.5×, 1×, 2×, and 4×. The selected speed is remembered and applies to both replay viewers.
+Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library. Use the timeline or playback controls to browse a replay manually or automatically. Click the center playback button to cycle through normal playback (1×), fast playback (2×), and pause.
+
+To report a bug, select **Report Bug** in Settings, choose a category, describe the issue (including how to reproduce it, if possible), optionally attach a saved replay (up to 4 MB), then confirm submission. An internet connection and registered account are required. Bug reports are private to Feudal administrators. Confirmed reports may qualify for the Silk crest.
 
 ### **Chat**
 
@@ -368,8 +381,6 @@ Type an emoji shortcode such as `:skull:` or `:fire:` in chat. Type `:` followed
 
 Click a player's name or crest in authenticated relay chat to open their public profile. Select the red flag icon to report the player, choose a reason, optionally add details, and confirm submission. Recent chat evidence may be included. Reports do not automatically result in bans.
 
-To report a bug, select **Report Bug** in Settings, choose a category, describe the issue (including how to reproduce it, if possible), optionally attach a saved replay (up to 4 MB), then confirm submission. An internet connection and registered account are required. Bug reports are private to Feudal administrators. Confirmed reports may qualify for the Silk crest.
-
 ### **Notes**
 
 *Right-click* an enemy piece to open its notes. Multiple suspected roles can be selected, and clicking a selected role deselects it. The suspected roles replace **Hidden** when hovering over the piece (e.g. *Samurai/Ashigaru/Ninja?*). Once the piece is revealed, its actual role is shown instead.
@@ -380,9 +391,9 @@ Notes are **private** and can be edited during either player's turn without affe
 
 ### **Indicators**
 
-**Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, and purple for possession. When a Castle Wall is destroyed, only the Castle Wall's tile is indicated.
+**Legal-action indicators** are red dots. The **last-action indicators** are boxes, which are black for movement, red for killing, blue for frisking, green for reinforcement, purple for possession, pink for pushed pieces, and gray for swapping roles in Draft and Disruption. When a Castle Wall is destroyed, only the Castle Wall's tile is indicated.
 
-Hover over a tile to highlight its connections in red.
+Hover over a tile to highlight its connections in red. Enable **Show role labels** in Settings to display visible roles throughout the match, including Draft. This setting is off by default.
 
 In online matches, **ping indicators** appear beside both players’ display names. Hover over an indicator to view the corresponding ping in milliseconds. Hover over your own indicator to also view the response time of your last action.
 
@@ -393,13 +404,13 @@ Select **Statistics** on the main menu to view your online performance and indiv
 | Tab | Contents |
 | --- | --- |
 | **Overview** | Overall performance, winning streaks, win conditions, and match details |
-| **Gameplay** | Actions, factions, and turn time limits |
+| **Gameplay** | Actions, factions, game modes, and turn time limits |
 | **Roles** | Role performance, specializations, and spirits |
 | **Boards** | Performance on individual battlefields |
 | **Opponents** | Performance against individual opponents |
 | **History** | Individual match records |
 
-Statistics are recorded automatically for completed online and Normal Solo matches. Solo results appear in **History** and the individual engine entries in **Opponents**. They do not contribute to Overview, Gameplay, Roles, or Boards. Practice Solo matches, Local matches, and playtests are excluded, and saved replays do not contribute to statistics.
+Statistics are recorded automatically for completed online and non-Practice Solo matches. Solo results appear in **History** and the individual engine entries in **Opponents**. They do not contribute to Overview, Gameplay, Roles, or Boards. Practice Solo matches, Local matches, and playtests are excluded, and saved replays do not contribute to statistics.
 
 Statistics are stored locally and preserved across updates. Opponents are identified by persistent player identities rather than display names whenever possible.
 
@@ -407,7 +418,7 @@ Statistics are stored locally and preserved across updates. Opponents are identi
 
 Select the trophy beside Statistics on the main menu to view the **105 achievements**, organized into General, Strategy, Roles, Spirits, Boards, and Solo. Locked hidden achievements show their names but conceal their conditions and progress until unlocked.
 
-Non-Solo achievements are earned only in completed online matches. Solo achievements require completed Normal Solo matches. 
+Non-Solo achievements are earned only in completed online matches. Solo achievements require completed non-Practice Solo matches.
 
 Achievements can only be earned on an **official board**, except Cartographer, which requires winning on a custom board. Custom board matches continue to contribute to eligible statistics.
 
@@ -432,10 +443,12 @@ Achievements and cumulative progress are stored independently of statistics. Pra
 | Right-click an enemy piece | Open its notes |
 | Click an unrevealed enemy after Daimyo infiltration | Reveal that piece |
 | Left / Right arrows | Browse replay history |
+| Shift + Left / Right arrows | Jump to the first or latest snapshot (Live during a match) |
+| Up / Down arrows | Set replay speed to 2× or 1× |
 | Replay timeline and playback controls | Browse replay history or toggle autoplay |
 | Live or click outside the replay controls | Return to the live board during a match |
 | Back | Return to the replay menu when viewing a saved replay |
-| Space | Toggle autoplay in online, Solo, or saved replays |
+| Space | Toggle autoplay at the selected speed while viewing a replay |
 | Space / Enter | Pass View or Continue in Local mode |
 | T | Open or toggle chat in online mode, when not typing |
 | Up / Down arrows | Scroll through the Rulebook |
@@ -512,3 +525,4 @@ Select **Playtest** to start a Local match on the current board without saving i
 - **Music:** *Eight Heavenly Banners* and *Spirits in the Wind* by PlayFeudal
 
 Built with [Processing](https://processing.org/).
+
