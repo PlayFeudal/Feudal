@@ -2,7 +2,7 @@
 
 Welcome to **Feudal**! Feudal is a **two-player, turn-based psychological strategy board game** set in a world inspired by feudal Japan. Each player commands six pieces with hidden roles, using tactical movement, special abilities, deduction, and deception to outmaneuver their opponent and achieve victory through multiple paths.
 
-**Rules version:** v1.4.8
+**Rules version:** v1.4.9
 
 [Download Feudal](https://github.com/PlayFeudal/Feudal/releases/latest) · [Terms of Service](https://github.com/PlayFeudal/Feudal/blob/main/TERMS.md) · [Privacy Policy](https://github.com/PlayFeudal/Feudal/blob/main/PRIVACY.md)
 
@@ -130,7 +130,7 @@ Players alternate turns, taking one legal action at a time by moving, killing, f
 
 ### **Draft**
 
-During **Draft** in Standard, each player has 1 minute to swap the roles of their own pieces, then 30 seconds to make up to three swaps of the opponent’s hidden roles in **Disruption**. Practice follows the same rules without time limits for either phase.
+During **Draft** in Standard, each player has twice the turn time limit to swap the roles of their own pieces, then the turn time limit to make up to three swaps of the opponent’s hidden roles in **Disruption**. Both timers are rounded up to the nearest 10 seconds. Unlimited turn time and Practice have no time limit for either phase.
 
 Select two pieces to swap roles without moving them; Ninja specializations follow the role. Press Ctrl/Cmd+Z to undo your last swap within the current phase, or select **Ready** to finish early. In Standard, time expiration automatically readies the player. In Practice, select **Ready** to proceed without a countdown.
 
@@ -347,7 +347,7 @@ A faction wins as soon as it satisfies an applicable win condition.
 - **Leave Match:** In Random, each player may leave before revealing their own roles without a win, loss, statistics record, or saved replay. In Random Local, opening a private view automatically commits that player to the match. In Standard, leaving before the first Ready does not record a loss. In Practice and board playtests, a player may leave before their first accepted gameplay action. Undo does not restore eligibility to leave without conceding. The remaining online player returns to the waiting lobby under the usual lobby ownership rules.
 - **Concede:** Either player may concede without the opponent's approval. Concession ends the match and cannot be undone.
 - **Rematch:** After a match ends, both players can agree to play again on the same board. Factions are swapped, and roles are randomized again. Rematch requests expire after 30 seconds. A declined, expired, or withdrawn rematch request starts a 10-second cooldown for the requester. In Solo, the engine automatically accepts a rematch.
-- **Reveal Pieces:** After a match ends, both players can agree to reveal all pieces throughout the entire replay history. A declined request cannot be requested again by the same player. Undo is no longer available once all pieces are revealed. In Solo, the engine automatically accepts Reveal Pieces, allowing a fully revealed Public Replay to be saved locally; this does not publish or upload the replay.
+- **Reveal Pieces:** After a match ends, both players can agree to reveal all pieces throughout the entire replay history. Reveal Pieces requests can be withdrawn and expire after 30 seconds. An expired or withdrawn request starts a 10-second cooldown for the requester. A declined request cannot be requested again by the same player. Undo is no longer available once all pieces are revealed. In Solo, the engine automatically accepts Reveal Pieces, allowing a fully revealed Public Replay to be saved locally; this does not publish or upload the replay.
 
 ### **Turn time limit**
 
@@ -367,7 +367,13 @@ If a player leaves after a match ends, the remaining player returns to the waiti
 
 Select **Save Replay** after a match ends to save the replay as a *Personal Replay*, or a *Public Replay* if all pieces have been revealed. Personal replays are shown in black, and Public replays are shown in red. Saved replays include the display names of both players, or their faction names in Local mode. Solo replays use the saved display name (or Guest if blank) and the selected engine name. Default filenames include the players’ names, board, replay type, date and time.
 
-Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library. Use the timeline or playback controls to browse a replay manually or automatically. Click the center playback button to cycle through normal playback (1×), fast playback (2×), and pause.
+Saved replays can be played, renamed, or deleted from the replay library using the play, pencil, and trash icons, respectively. Click a replay to select it and click it again to view it. Multiple replays can be selected by dragging or holding Shift while clicking. Use the search field to find replays by filename and scroll or drag the scrollbar to browse the library.
+
+Use the timeline or playback controls to browse a replay manually or automatically. Click the center playback button to cycle through normal playback (1×), fast playback (2×), and pause.
+
+Select one or more saved replays and select **Export Replay** to copy them as `.replay` files to a folder. Select **Import Replay** to add one or more replay files to the library. Invalid or unsupported files are rejected, and duplicate filenames are numbered without replacing existing replays.
+
+Personal, Public and Spectator Replays retain their original perspective and visibility; exported files contain player names, saved profile links (if present), and the information in the saved replay, including private roles in Personal Replays. Only share replays you intend others to view.
 
 To report a bug, select **Report Bug** in Settings, choose a category, describe the issue (including how to reproduce it, if possible), optionally attach a saved replay (up to 4 MB), then confirm submission. An internet connection and registered account are required. Bug reports are private to Feudal administrators. Confirmed reports may qualify for the Silk crest.
 
@@ -522,7 +528,6 @@ Select **Playtest** to start a Local match on the current board without saving i
 
 - **Game design and development:** PlayFeudal
 - **Emoji graphics:** [Twemoji](https://github.com/jdecked/twemoji) by Twitter and Twemoji contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shortcode data adapted from [EmojiBase](https://github.com/milesj/emojibase) (MIT).
-- **Music:** *Eight Heavenly Banners* and *Spirits in the Wind* by PlayFeudal
+- **Music:** *Eight Heavenly Banners*, *Spirits in the Wind*, and *Divine Tides* by PlayFeudal
 
 Built with [Processing](https://processing.org/).
-
